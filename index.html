@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3: Tarjeta que se voltea (SOLUCIÓN FINAL)</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            background-color: #e6f7ff; 
+        }
+
+        /* Contenedor principal: Establece la perspectiva */
+        .flip-card-container {
+            width: 200px;
+            height: 120px;
+            perspective: 1000px; /* Necesario para el efecto 3D */
+            margin: 50px;
+            cursor: pointer;
+        }
+
+        /* La tarjeta: Aplica el giro y la transición */
+        #flipCard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            /* La animación se define aquí */
+            transition: transform 0.8s; 
+            transform-style: preserve-3d; 
+            /* JavaScript modificará el transform directamente */
+            transform: rotateY(0deg); 
+        }
+        
+        /* Las caras: Estilos y control de visibilidad */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            backface-visibility: hidden; /* Oculta la cara cuando está girada 180° */
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .card-front {
+            background-color: #4CAF50; /* Verde */
+        }
+
+        .card-back {
+            background-color: #FF5722; /* Naranja/Rojo */
+            transform: rotateY(180deg); 
+        }
+    </style>
+</head>
+<body>
+    <div class="flip-card-container" id="cardContainer">
+        <div class="flip-card" id="flipCard">
+            <div class="card-face card-front">
+                FRENTE
+            </div>
+            <div class="card-face card-back">
+                MENSAJE SECRETO
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardContainer = document.getElementById('cardContainer');
+            const flipCard = document.getElementById('flipCard');
+
+            // 1. Evento mouseover: Gira 180° en el eje Y
+            cardContainer.addEventListener('mouseover', () => {
+                // Manipulación directa de .style.transform (como pide la consigna)
+                flipCard.style.transform = 'rotateY(180deg)'; 
+            });
+
+            // 2. Evento mouseout: Vuelve a la posición original
+            cardContainer.addEventListener('mouseout', () => {
+                // Manipulación directa de .style.transform (como pide la consigna)
+                flipCard.style.transform = 'rotateY(0deg)'; 
+            });
+        });
+    </script>
+</body>
+</html>
